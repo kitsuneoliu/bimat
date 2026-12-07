@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Giang!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#8fd3ff; --grass:#5db84a; --grass-d:#3f8f36; --dirt:#8b5a2b; --dirt-d:#6e4520;
+  --pink:#ff8fc7; --yellow:#ffd93d; --mint:#7de3c0; --purple:#b38cff; --ink:#2b2140; --paper:#fffaf0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Baloo 2',system-ui,sans-serif; color:var(--ink);
+  background:linear-gradient(var(--sky) 0 70%, #c9ecff);
+  overflow-x:hidden; -webkit-tap-highlight-color:transparent;
+  padding-top:env(safe-area-inset-top,0px);
+}
+.px{font-family:'Press Start 2P',monospace,sans-serif;letter-spacing:0}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* pixel clouds */
+.cloud{position:fixed;width:84px;height:24px;background:#fff;box-shadow:16px -16px 0 #fff,40px -16px 0 #fff,56px 0 0 #fff;opacity:.9;animation:drift 40s linear infinite;z-index:0}
+.cloud.c2{top:22%;animation-duration:60s;animation-delay:-20s;transform:scale(.7)}
+.cloud.c1{top:12%}
+@keyframes drift{from{left:-120px}to{left:105%}}
+
+/* ground */
+.ground{position:fixed;left:0;right:0;bottom:0;height:56px;z-index:1;
+  background:
+    linear-gradient(var(--grass) 0 16px, var(--grass-d) 16px 24px, transparent 24px),
+    repeating-linear-gradient(90deg,var(--dirt) 0 24px,var(--dirt-d) 24px 48px);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+
+.screen{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 18px 90px;text-align:center}
+.hidden{display:none!important}
+
+/* block-style panel */
+.panel{background:var(--paper);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16px;width:100%;max-width:420px}
+
+h1{font-size:clamp(18px,6.2vw,28px);line-height:1.5;color:#fff;text-shadow:4px 4px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink)}
+h1 .age{display:block;color:var(--yellow);font-size:1.6em;margin-top:8px}
+.sub{font-weight:700;font-size:1.05rem}
+
+/* countdown */
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cd div{background:var(--mint);border:3px solid var(--ink);padding:10px 2px 6px}
+.cd b{display:block;font-family:'Press Start 2P',monospace;font-size:clamp(16px,6vw,24px)}
+.cd small{font-weight:700;font-size:.8rem}
+.cd-title{font-weight:800;margin-bottom:10px}
+
+/* buttons */
+.btn{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:1.25rem;line-height:1.3;padding:14px 18px;width:100%;max-width:420px;
+  background:var(--yellow);color:var(--ink);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);cursor:pointer;touch-action:manipulation}
+.btn:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{background:#cfcfcf;color:#7a7a7a;cursor:not-allowed}
+.btn:focus-visible{outline:4px solid var(--purple);outline-offset:3px}
+.note{font-weight:700;font-size:.9rem;background:#fff;border:3px dashed var(--ink);padding:6px 10px}
+
+/* gift */
+.gift{position:relative;width:120px;height:120px;margin:6px auto 0;animation:bob 1.6s steps(2) infinite}
+.gift .box{position:absolute;left:8px;right:8px;bottom:0;height:78px;background:var(--pink);border:4px solid var(--ink)}
+.gift .box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:20px;margin-left:-10px;background:var(--yellow);border-inline:4px solid var(--ink)}
+.gift .lid{position:absolute;left:0;right:0;top:14px;height:34px;background:var(--purple);border:4px solid var(--ink);transition:transform .7s steps(6),opacity .7s}
+.gift .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:20px;margin-left:-10px;background:var(--yellow);border-inline:4px solid var(--ink)}
+.gift.open{animation:none}
+.gift.open .lid{transform:translateY(-90px) rotate(-18deg);opacity:0}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* letter */
+.letter{max-width:440px}
+.talk{display:flex;gap:10px;align-items:flex-end;width:100%;max-width:440px}
+.talk.r{flex-direction:row-reverse}
+.who{flex:0 0 78px;text-align:center}
+.who img{width:72px;height:72px;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto 4px}
+.tag{display:inline-block;font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.5;padding:5px 6px;border:3px solid var(--ink);color:var(--ink)}
+.talk .bubble{flex:1;position:relative;background:#fff;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 12px;text-align:left;font-weight:700;font-size:1rem;line-height:1.35}
+.wem .tag{background:var(--purple)} .egg .tag{background:var(--yellow)}
+.wem .bubble{background:#efe5ff} .egg .bubble{background:#fff6c7}
+.letter-body{text-align:left;font-size:1.08rem;line-height:1.5}
+.letter-body h2{font-family:'Press Start 2P',monospace;font-size:13px;line-height:1.6;margin-bottom:12px;color:#d6338a}
+.letter-body p{margin-bottom:10px}
+.sign{text-align:right;font-weight:800;margin-top:6px}
+.pop{animation:pop .5s steps(5) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.cloud,.gift,.pop{animation:none}.gift .lid{transition:none}}
+
+/* chat */
+.screen.top{justify-content:flex-start;padding-top:20px}
+.chat{width:100%;max-width:440px;background:var(--paper);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);text-align:left}
+.chat-head{display:flex;gap:10px;align-items:center;padding:10px 12px;background:var(--purple);border-bottom:4px solid var(--ink)}
+.ava{width:40px;height:40px;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;font-family:'Press Start 2P',monospace;font-size:14px}
+.chat-head b{display:block;font-size:1.15rem;line-height:1.1}
+.chat-head small{font-weight:700;font-size:.82rem}
+.msgs{display:flex;flex-direction:column;gap:12px;padding:14px 12px;min-height:160px}
+.row{display:flex;flex-direction:column;max-width:86%;animation:pop .35s steps(4) both;scroll-margin-bottom:110px}
+.row.me{align-self:flex-end;align-items:flex-end}
+.row.wem,.row.egg{align-self:flex-start;align-items:flex-start}
+.who-line{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.who-line img{width:34px;height:34px;object-fit:contain;image-rendering:pixelated}
+.b{padding:9px 12px;border:3px solid var(--ink);font-weight:700;font-size:1.04rem;line-height:1.4;box-shadow:3px 3px 0 var(--ink)}
+.me .b{background:var(--pink)} .wem .b{background:#efe5ff} .egg .b{background:#fff6c7}
+.dots{display:inline-flex;gap:5px;padding:5px 2px}
+.dots i{width:8px;height:8px;background:var(--ink);animation:blink 1s steps(2) infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.dots i,.row{animation:none}}
+
+/* trạng thái khóa: giấu bí mật, hết giờ mới lộ ra */
+#s1.locked .reveal{display:none}
+#s1:not(.locked) .secret{display:none}
+#s1:not(.locked) h1.reveal{animation:pop .5s steps(5) both}
+.mystery{width:96px;height:96px;margin:6px auto 0;display:grid;place-items:center;background:var(--yellow);border:4px solid var(--ink);box-shadow:inset -8px -8px 0 #e0b800,inset 8px 8px 0 #fff0a0;font-family:'Press Start 2P',monospace;font-size:40px;animation:bob 1.6s steps(2) infinite}
+@media (prefers-reduced-motion:reduce){.mystery{animation:none}}
+
+/* intro */
+.intro{min-height:170px;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;max-width:420px}
+.intro h2{font-family:'Press Start 2P',monospace;font-size:clamp(26px,9vw,40px);line-height:1.4;color:#fff;text-shadow:4px 4px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink)}
+.intro p{font-weight:800;font-size:clamp(1.35rem,5.6vw,1.8rem);line-height:1.3;background:var(--paper);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:8px 14px}
+.intro .in{animation:pop .5s steps(5) both}
+.intro .out{opacity:0;transition:opacity .5s}
+/* chat cỡ điện thoại: khung cố định, tin cuộn bên trong */
+.screen.top{justify-content:center;padding-top:20px}
+.chat{max-width:400px;height:min(640px,calc(100vh - 110px));height:min(640px,calc(100dvh - 110px));min-height:340px;display:flex;flex-direction:column;overflow:hidden}
+.chat-head{flex:none}
+.msgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+/* thông báo kiểu điện thoại */
+.notif{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);width:min(92vw,380px);transform:translate(-50%,-170%);transition:transform .45s cubic-bezier(.2,1.3,.4,1);z-index:60;display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;background:var(--paper);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font:inherit;color:var(--ink);cursor:pointer}
+.notif.show{transform:translate(-50%,0)}
+.notif:focus-visible{outline:4px solid var(--purple);outline-offset:3px}
+.notif .ico{flex:none;width:44px;height:44px;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;font-family:'Press Start 2P',monospace;font-size:16px}
+.notif .nt{flex:1;min-width:0}
+.notif .nt b{display:flex;justify-content:space-between;align-items:baseline;font-size:1.08rem;line-height:1.2}
+.notif .nt small{font-weight:600;font-size:.8rem;color:#6a5d85}
+.notif .nt span{display:block;font-weight:700;font-size:.98rem;line-height:1.3}
+@media (prefers-reduced-motion:reduce){.notif{transition:none}}
+
+/* màn cuối (từ "Lúc đầu ..." trở đi) */
+#s4{position:fixed;inset:0;z-index:20;overflow:hidden;text-align:center;visibility:hidden;pointer-events:none;color:var(--ink);text-shadow:2px 2px 0 rgba(255,255,255,.85)}
+#s4>div{position:absolute;left:0;right:0;top:14vh}
+#s4 .five p{position:absolute;left:0;right:0;padding:0 18px;font-weight:800;font-size:clamp(1.3rem,5.6vw,2rem);line-height:1.35}
+#s4 .five .idea-5{font-size:clamp(1.8rem,8vw,3.2rem)}
+#s4 .idea-5 span{display:block}
+#s4 .idea-3 strong{display:inline-block;padding:2px 10px;margin-top:6px;text-shadow:none}
+#s4 .idea-6 span{display:block;font-family:'Press Start 2P',monospace;font-size:clamp(24px,9vw,54px);line-height:1.5;color:#fff;text-shadow:4px 4px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink)}
+#s4 .six{top:12vh;z-index:1;display:flex;flex-direction:column;align-items:center}
+#s4 .pics{display:flex;gap:10px;align-items:center;justify-content:center}
+#s4 .pics img{height:clamp(100px,19vh,190px);width:auto;max-width:46vw;object-fit:contain}
+#s4 .wish{padding:0 14px}
+#s4 .wish-hbd{margin:10px 0 0;font-family:'Press Start 2P',monospace;font-weight:400;font-size:clamp(13px,4.8vw,28px);line-height:1.6;text-transform:uppercase}
+#s4 .wish-hbd span{display:inline-block}
+#s4 .wish h5{margin:12px auto 0;max-width:420px;font-weight:700;font-size:clamp(1.05rem,4.4vw,1.5rem);line-height:1.35}
+#s4 .seven,#s4 .eight{top:0;bottom:0;pointer-events:none}
+#s4 .baloons img{position:absolute;top:0;width:clamp(150px,44vw,300px);height:auto}
+#s4 .eight svg{position:absolute;left:0;top:0;width:25px;visibility:hidden;z-index:-1}
+#s4 .eight svg:nth-child(1){fill:#ff8fc7;left:5vw;top:7vh}
+#s4 .eight svg:nth-child(2){fill:#7de3c0;left:35vw;top:23vh}
+#s4 .eight svg:nth-child(3){fill:#b38cff;left:23vw;top:33vh}
+#s4 .eight svg:nth-child(4){fill:#ffd93d;left:57vw;top:43vh}
+#s4 .eight svg:nth-child(5){fill:#8fd3ff;left:7vw;top:68vh}
+#s4 .eight svg:nth-child(6){fill:#ff8fc7;left:77vw;top:42vh}
+#s4 .eight svg:nth-child(7){fill:#7de3c0;left:83vw;top:68vh}
+#s4 .eight svg:nth-child(8){fill:#b38cff;left:37vw;top:86vh}
+#s4 .eight svg:nth-child(9){fill:#ffd93d;left:87vw;top:94vh}
+#s4 .six .nine{margin-top:16px}
+#s4 .nine p{padding:0 18px;font-weight:700;font-size:clamp(1.05rem,4.4vw,1.5rem);line-height:1.35;margin:0 0 .5em}
+#s4 #replay{cursor:pointer;pointer-events:auto;text-decoration:underline;z-index:3;position:relative}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="cloud c1"></div><div class="cloud c2"></div>
+<div class="ground"></div>
+
+<!-- Màn 1: đếm ngược + bấm mở quà -->
+<main class="screen locked" id="s1">
+  <h1 class="px secret">? ? ?</h1>
+  <p class="sub secret">Có một bất ngờ đang chờ em</p>
+  <h1 class="px reveal">HAPPY<br>BIRTHDAY<span class="age">GIANG 18</span></h1>
+  <div class="panel">
+    <p class="cd-title" id="cdTitle">Thời gian để mở khóa</p>
+    <div class="cd" id="cd">
+      <div><b id="d">00</b><small>ngày</small></div>
+      <div><b id="h">00</b><small>giờ</small></div>
+      <div><b id="m">00</b><small>phút</small></div>
+      <div><b id="s">00</b><small>giây</small></div>
+    </div>
+  </div>
+  <div class="mystery secret">?</div>
+  <div class="gift reveal" id="gift"><div class="lid"></div><div class="box"></div></div>
+  <button class="btn" id="openBtn" disabled>CHƯA TỚI GIỜ</button>
+  <p class="note" id="lockNote">Quà mở lúc 0h00 ngày 13/12 nha Giang</p>
+</main>
+
+<!-- Màn 3: intro trước khi chat (nút bắn pháo giấy nằm ở đây) -->
+<main class="screen hidden" id="s3">
+  <div class="intro" id="introText" aria-live="polite"></div>
+  <button class="btn hidden" id="boom">BẮN PHÁO GIẤY</button>
+</main>
+
+<!-- Màn 2: khung chat cỡ điện thoại, cuộn bên trong -->
+<main class="screen top hidden" id="s2">
+  <div class="chat">
+    <div class="chat-head">
+      <div class="ava">18</div>
+      <div><b>Sinh nhật Giang</b><small id="status">Nghĩa, Wemmbu, Egg Chan</small></div>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+  </div>
+</main>
+
+<!-- Thông báo kiểu điện thoại, hiện khi chat xong -->
+<button class="notif hidden" id="notif" type="button" aria-label="Mở tin nhắn mới từ Nghĩa">
+  <span class="ico">N</span>
+  <span class="nt"><b>Nghĩa <small>bây giờ</small></b><span>Còn một điều nữa nè Giang, mở ra xem nha</span></span>
+</button>
+
+<!-- Màn cuối: lấy từ đoạn "Lúc đầu tớ muốn gọi cho cậu" trở đi của trang mẫu -->
+<section id="s4" aria-live="polite">
+  <div class="five">
+    <p class="idea-1">Lúc đầu anh muốn gọi cho em</p>
+    <p class="idea-2">Nhưng sau đó anh đã dừng lại.</p>
+    <p class="idea-3">Anh nhận ra, anh muốn làm một điều gì đó<br><strong>đặc biệt</strong>.</p>
+    <p class="idea-4">Bởi vì,</p>
+    <p class="idea-5">Em là người rất đặc biệt <span>:)</span></p>
+    <p class="idea-6"><span>Happy </span><span>Birthday!</span></p>
+  </div>
+  <div class="six">
+    <div class="pics">
+      <img src="tho.gif" alt="" class="profile-picture">
+      <img src="cake.gif" alt="" class="hat">
+    </div>
+    <div class="wish">
+      <h3 class="wish-hbd">Happy Birthday!</h3>
+      <h5 class="wishText">Chúc em có một sinh nhật ngọt ngào, thi thật tốt, và đừng quên vẽ trả nợ anh nha :)</h5>
+    </div>
+  <div class="nine">
+    <p>Được rồi, giờ nhắn lại cho anh biết em có thích không nha.</p>
+    <p id="replay" role="button" tabindex="0">Hoặc nhấn vào đây, nếu em muốn xem lại.</p>
+    <p class="last-smile">:)</p>
+  </div>
+  </div>
+  <div class="seven"><div class="baloons"></div></div>
+  <div class="eight">
+    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20"/></svg>
+  </div>
+</section>
+
+<script src="gsap.min.js"></script>
+<script>
+(function(){
+  // Mốc mở quà: 0h00 ngày 13/12/2026 giờ Việt Nam (UTC+7)
+  var TARGET = new Date('2026-12-13T00:00:00+07:00').getTime();
+  var testMode = /[?&]test(\b|=|&|$)/.test(location.search);
+  var $ = function(id){return document.getElementById(id)};
+  var btn = $('openBtn'), note = $('lockNote'), music = null;
+
+  function pad(n){return String(n).padStart(2,'0')}
+  function unlock(){
+    $('s1').classList.remove('locked');
+    btn.disabled = false; btn.textContent = 'BẤM ĐỂ MỞ QUÀ';
+    note.textContent = testMode && Date.now() < TARGET ? 'Chế độ test: đã mở khóa' : 'Đến giờ rồi, mở quà đi Giang!';
+    if(testMode && Date.now() < TARGET) note.style.background = '#ffe9a8';
+  }
+  function tick(){
+    var left = TARGET - Date.now();
+    if(left <= 0){
+      ['d','h','m','s'].forEach(function(k){$(k).textContent='00'});
+      $('cdTitle').textContent = 'Sinh nhật Giang tới rồi!';
+      unlock(); return false;
+    }
+    var s = Math.floor(left/1000);
+    $('d').textContent = pad(Math.floor(s/86400));
+    $('h').textContent = pad(Math.floor(s%86400/3600));
+    $('m').textContent = pad(Math.floor(s%3600/60));
+    $('s').textContent = pad(s%60);
+    if(testMode) unlock();
+    return true;
+  }
+  if(tick()){ var t = setInterval(function(){ if(!tick()) clearInterval(t); },1000); }
+
+  // Pháo giấy pixel (hình vuông pastel)
+  var cv = $('fx'), cx = cv.getContext('2d'), parts = [], running = false;
+  var COLORS = ['#ff8fc7','#ffd93d','#7de3c0','#b38cff','#8fd3ff','#ffffff'];
+  function size(){cv.width = innerWidth; cv.height = innerHeight}
+  size(); addEventListener('resize', size);
+  function burst(n){
+    for(var i=0;i<n;i++){
+      parts.push({x:Math.random()*cv.width,y:-10-Math.random()*cv.height*.3,
+        vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:6+Math.floor(Math.random()*3)*4,
+        c:COLORS[Math.floor(Math.random()*COLORS.length)]});
+    }
+    if(!running){running = true; requestAnimationFrame(loop)}
+  }
+  function loop(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    parts = parts.filter(function(p){return p.y < cv.height+20});
+    parts.forEach(function(p){
+      p.x += p.vx; p.y += p.vy; p.vx += (Math.random()-.5)*.2;
+      cx.fillStyle = p.c; cx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s);
+    });
+    if(parts.length) requestAnimationFrame(loop); else running = false;
+  }
+
+
+  // Nội dung chat: me = Nghĩa, wem = Wemmbu, egg = Egg Chan
+  // TODO: thay câu của Wemmbu / Egg Chan bằng câu thật nếu nhớ
+  var SCRIPT = [
+    {w:'me', t:'Ê mọi người, hôm nay sinh nhật Giang nè'},
+    {w:'wem', t:'Ồ thiệt hả? Mấy tuổi rồi vậy?'},
+    {w:'me', t:'18 đó'},
+    {w:'egg', t:'Trời, thành người lớn rồi luôn hả'},
+    {w:'wem', t:'Vậy là hết được lấy cớ "em còn nhỏ" rồi nha Giang'},
+    {w:'egg', t:'Mà dạo này Giang đâu rồi? Lâu rồi không thấy tăm hơi'},
+    {w:'me', t:'Năm cuối cấp, bận thi lắm'},
+    {w:'wem', t:'Bận thi hay bận vẽ cho người khác vậy?'},
+    {w:'egg', t:'Chắc lịch commission kín tới tận kỳ thi luôn rồi'},
+    {w:'me', t:'Đúng rồi đó. Vẽ cho khách thì có thời gian, vẽ cho anh thì "để sau nha"'},
+    {w:'egg', t:'Ouch. Anh Nghĩa bị đẩy xuống cuối hàng chờ rồi'},
+    {w:'wem', t:'Chắc anh cầm số thứ tự cuối cùng luôn đó'},
+    {w:'me', t:'Anh không giận đâu. Anh ghi vào sổ nợ thôi'},
+    {w:'egg', t:'Sổ nợ có tính lãi không anh?'},
+    {w:'me', t:'Có chứ. Lãi tình cảm, mỗi ngày không được vẽ là cộng thêm một chút'},
+    {w:'wem', t:'Lãi tình cảm là lãi kép đó nha. Giang liệu hồn'},
+    {w:'egg', t:'Trả bằng tranh hay trà sữa đều được hết á'},
+    {w:'me', t:'Nghiêm túc nha, thi xong rồi tính. Giờ lo học đi'},
+    {w:'wem', t:'Học đi Giang, đừng để tụi này spawn creeper trước cửa phòng'},
+    {w:'egg', t:'Nhớ ngủ đủ nữa nha. Trong Minecraft mà không ngủ là phantom bay ra cắn đó'},
+    {w:'wem', t:'Ngoài đời cũng vậy. Thức khuya vẽ commission là phantom biết liền'},
+    {w:'me', t:'Phantom ngoài đời là quầng thâm với cái lưng đau đó em'},
+    {w:'egg', t:'Bị cắn vài lần là điểm thi bay luôn á'},
+    {w:'wem', t:'Có giường sẵn rồi mà không ngủ, phantom đâu có tội'},
+    {w:'me', t:'Nghe chưa Giang? Ngủ sớm đi, không là phantom ghé thăm đó'},
+    {w:'me', t:'Cố lên nha, anh tin em làm được'},
+    {w:'wem', t:'Nhớ ghi trong bill: khách hàng đầu tiên là anh Nghĩa'},
+    {w:'me', t:'Chúc em tuổi 18 đậu đại học, ví đầy commission, và lúc nào cũng có hứng vẽ'},
+    {w:'egg', t:'Sinh nhật vui nha Giang!'},
+    {w:'wem', t:'Happy birthday!'},
+    {w:'me', t:'Sinh nhật vui nha em! - Nghĩa'}
+  ];
+  var NAMES = {wem:'Wemmbu', egg:'Egg Chan'}, TAGCOL = {wem:'#b38cff', egg:'#ffd93d'}, IMGS = {wem:'wemmbu.png', egg:'eggchan.png'};
+  function startChat(){
+    var box = $('msgs'), status = $('status'), i = 0, has = {};
+    ['wem','egg'].forEach(function(k){ var t = new Image(); t.onload = function(){ has[k] = true; }; t.src = IMGS[k]; });
+    function atBottom(){ return box.scrollHeight - box.scrollTop - box.clientHeight < 140; }
+    function end(){ box.scrollTo({top: box.scrollHeight, behavior:'smooth'}); }
+    function next(){
+      if(i >= SCRIPT.length){
+        status.textContent = 'Nghĩa, Wemmbu, Egg Chan'; burst(140);
+        setTimeout(showNotif, 1800);
+        return;
+      }
+      var m = SCRIPT[i++], row = document.createElement('div');
+      row.className = 'row ' + m.w;
+      if(m.w !== 'me'){
+        var wl = document.createElement('div'); wl.className = 'who-line';
+        var img = null; if(has[m.w]){ img = new Image(); img.src = IMGS[m.w]; img.alt = ''; }
+        var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = NAMES[m.w].toUpperCase();
+        tag.style.background = TAGCOL[m.w];
+        if(img) wl.appendChild(img); wl.appendChild(tag); row.appendChild(wl);
+      }
+      var b = document.createElement('div'); b.className = 'b';
+      b.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+      var stick = atBottom();
+      row.appendChild(b); box.appendChild(row);
+      status.textContent = (NAMES[m.w] || 'Nghĩa') + ' đang nhập...';
+      if(stick) end();
+      setTimeout(function(){
+        var stick2 = atBottom();
+        b.textContent = m.t; if(stick2) end();
+        setTimeout(next, 900);
+      }, Math.min(3000, 1000 + m.t.length * 35));
+    }
+    setTimeout(next, 900);
+  }
+
+
+  // Intro trước khi chat (kiểu "Hi You / Cậu biết gì chưa?")
+  var INTRO = [
+    {h:'Hi Giang', p:'Em biết gì chưa?'},
+    {p:'Hôm nay là ngày gì nhỉ?'},
+    {h:'18', p:'Hôm nay em tròn 18 tuổi rồi đó!'},
+    {p:'Có mấy người muốn nhắn cho em nè'}
+  ];
+  function startIntro(){
+    var el = $('introText'), i = 0;
+    function show(){
+      var it = INTRO[i++], last = i >= INTRO.length;
+      el.innerHTML = '';
+      if(it.h){ var h = document.createElement('h2'); h.className = 'in'; h.textContent = it.h; el.appendChild(h); }
+      var p = document.createElement('p'); p.className = 'in'; p.textContent = it.p; el.appendChild(p);
+      if(last){ setTimeout(function(){ $('boom').classList.remove('hidden'); }, 1200); return; }
+      setTimeout(function(){
+        Array.prototype.forEach.call(el.children, function(c){ c.classList.add('out'); });
+        setTimeout(show, 550);
+      }, 2800);
+    }
+    show();
+  }
+
+  // ---- Thông báo kiểu điện thoại khi chat xong
+  function ping(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      var c = new AC(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+      o.type = 'square'; o.frequency.setValueAtTime(880, t); o.frequency.setValueAtTime(1320, t + .1);
+      g.gain.setValueAtTime(.07, t); g.gain.exponentialRampToValueAtTime(.001, t + .3);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .32);
+    }catch(e){}
+  }
+  function showNotif(){
+    var n = $('notif'); n.classList.remove('hidden');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ n.classList.add('show'); }); });
+    ping();
+    try{ if(navigator.vibrate) navigator.vibrate([80,60,80]); }catch(e){}
+  }
+
+  // ---- Màn cuối: timeline lấy từ đoạn "Lúc đầu ..." trở đi của trang mẫu (đã đổi xưng hô anh/em)
+  var outroTL = null;
+  function runOutro(){
+    var root = $('s4'), H = window.innerHeight;
+    var bl = root.querySelector('.baloons');
+    if(!bl.children.length){
+      for(var k = 0; k < 22; k++){
+        var im = new Image(); im.alt = '';
+        im.src = 'ballon' + (1 + Math.floor(Math.random()*3)) + '.svg';
+        im.style.left = (-12 + Math.random()*70) + '%';
+        bl.appendChild(im);
+      }
+    }
+    var hbd = root.querySelector('.wish-hbd');
+    hbd.innerHTML = '<span>' + 'Happy Birthday!'.split('').map(function(c){ return c === ' ' ? '&nbsp;' : c; }).join('</span><span>') + '</span>';
+
+    var T = {opacity:0, y:-20, rotationX:5, skewX:'15deg'};
+    var L = {opacity:0, y:20, rotationY:5, skewX:'-15deg'};
+    var tl = new TimelineMax(); outroTL = tl;
+    tl.to('#s4', 0.6, {visibility:'visible'})
+      .from('.idea-1', 0.7, T)
+      .to('.idea-1', 0.7, L, '+=2.5')
+      .from('.idea-2', 0.7, T)
+      .to('.idea-2', 0.7, L, '+=2.5')
+      .from('.idea-3', 0.7, T)
+      .to('.idea-3 strong', 0.5, {scale:1.2, x:10, backgroundColor:'#b38cff', color:'#fff'})
+      .to('.idea-3', 0.7, L, '+=2.5')
+      .from('.idea-4', 0.7, T)
+      .to('.idea-4', 0.7, L, '+=2.5')
+      .from('.idea-5', 0.7, {rotationX:15, rotationZ:-10, skewY:'-5deg', y:50, z:10, opacity:0}, '+=1.5')
+      .to('.idea-5 span', 0.7, {rotation:90, x:8}, '+=1.4')
+      .to('.idea-5', 0.7, {scale:0.2, opacity:0}, '+=2')
+      .staggerFrom('.idea-6 span', 0.8, {scale:3, opacity:0, rotation:15, ease:Expo.easeOut}, 0.2)
+      .staggerTo('.idea-6 span', 0.8, {scale:3, opacity:0, rotation:-15, ease:Expo.easeOut}, 0.2, '+=1.5')
+      .staggerFromTo('.baloons img', 2.5, {opacity:0.9, y:H + 120}, {opacity:1, y:-(H + 400)}, 0.2)
+      .from('.profile-picture', 0.5, {scale:3.5, opacity:0, x:25, y:-25, rotationZ:-45}, '-=2')
+      .from('.hat', 0.5, {x:-100, y:350, rotation:-180, opacity:0})
+      .staggerFrom('.wish-hbd span', 0.7, {opacity:0, y:-50, rotation:150, skewX:'30deg', ease:Elastic.easeOut.config(1, 0.5)}, 0.1)
+      .staggerFromTo('.wish-hbd span', 0.7, {scale:1.4, rotationY:150}, {scale:1, rotationY:0, color:'#ff69b4', ease:Expo.easeOut}, 0.1, 'party')
+      .from('.wish h5', 0.5, {opacity:0, y:10, skewX:'-15deg'}, 'party')
+      .staggerTo('.eight svg', 1.5, {visibility:'visible', opacity:0, scale:80, repeat:3, repeatDelay:1.4}, 0.3)
+      .staggerFrom('.nine p', 1, T, 1.2, 'party+=1.5')
+      .to('.last-smile', 0.5, {rotation:90}, '+=1');
+    var rp = $('replay');
+    rp.addEventListener('click', function(){ tl.restart(); });
+    rp.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); tl.restart(); } });
+  }
+  function fallbackOutro(){
+    var root = $('s4');
+    ['five','seven','eight'].forEach(function(c){ var e = root.querySelector('.'+c); if(e) e.style.display = 'none'; });
+    root.querySelector('.wish-hbd').textContent = 'Happy Birthday!';
+    $('replay').style.display = 'none';
+    root.style.visibility = 'visible';
+  }
+  function startOutro(){
+    function go(){ try{ runOutro(); }catch(e){ fallbackOutro(); } }
+    if(typeof TimelineMax !== 'undefined'){ go(); return; }
+    var sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js';
+    sc.onload = function(){ if(typeof TimelineMax !== 'undefined') go(); else fallbackOutro(); };
+    sc.onerror = fallbackOutro;
+    document.head.appendChild(sc);
+  }
+  var outroStarted = false;
+  $('notif').addEventListener('click', function(){
+    if(outroStarted) return; outroStarted = true;
+    var n = this; n.classList.remove('show');
+    $('s2').classList.add('hidden');
+    setTimeout(function(){ n.classList.add('hidden'); }, 500);
+    burst(120); startOutro();
+  });
+
+  // Mở quà: lắc nắp, phát nhạc, hiện thư
+  btn.addEventListener('click', function(){
+    if(btn.disabled) return;
+    btn.disabled = true;
+    try{
+      music = new Audio('HPBD.mp3'); music.loop = true; music.volume = .8;
+      music.play().catch(function(){});
+    }catch(e){}
+    $('gift').classList.add('open'); burst(160);
+    setTimeout(function(){
+      $('s1').classList.add('hidden'); $('s3').classList.remove('hidden');
+      scrollTo(0,0); burst(120); startIntro();
+    }, 1100);
+  });
+  $('boom').addEventListener('click', function(){
+    $('boom').disabled = true; burst(220);
+    setTimeout(function(){ $('s3').classList.add('hidden'); $('s2').classList.remove('hidden'); scrollTo(0,0); startChat(); }, 700);
+  });
+})();
+</script>
+</body>
+</html>
