@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bí mật nè mở ra đi!</title>
+<title>Happy Birthday Giang!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -97,7 +97,7 @@ h1 .age{display:block;color:var(--yellow);font-size:1.6em;margin-top:8px}
 .chat-head small{font-weight:700;font-size:.82rem}
 .msgs{display:flex;flex-direction:column;gap:12px;padding:14px 12px;min-height:160px}
 .row{display:flex;flex-direction:column;max-width:86%;animation:pop .35s steps(4) both;scroll-margin-bottom:110px}
-.row.me{align-self:flex-end;align-items:flex-end}
+.row.me,.row.wem,.row.egg{align-self:flex-start;align-items:flex-start}
 .row.wem,.row.egg{align-self:flex-start;align-items:flex-start}
 .who-line{display:flex;align-items:center;gap:6px;margin-bottom:5px}
 .who-line img{width:34px;height:34px;object-fit:contain;image-rendering:pixelated}
@@ -169,17 +169,73 @@ h1 .age{display:block;color:var(--yellow);font-size:1.6em;margin-top:8px}
 #s4 .six .nine{margin-top:16px}
 #s4 .nine p{padding:0 18px;font-weight:700;font-size:clamp(1.05rem,4.4vw,1.5rem);line-height:1.35;margin:0 0 .5em}
 #s4 #replay{cursor:pointer;pointer-events:auto;text-decoration:underline;z-index:3;position:relative}
+
+/* nền hồng tình yêu: thay nền Minecraft sau khi mở khóa */
+#bgLove{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity 1.1s ease;background:radial-gradient(circle at 50% 38%,#ffd9ec 0,#ff9fcf 45%,#ff7fbd 100%)}
+body.love #bgLove{opacity:1}
+.cloud,.ground{transition:opacity 1.1s ease}
+body.love .cloud,body.love .ground{opacity:0}
+#s1{transition:opacity .9s ease}
+#s1.fading{opacity:0}
+#s1:not(.locked) .panel{display:none}
+.stage{position:relative;width:100%;display:grid;place-items:center;min-height:220px}
+.stage .gift{margin:0;z-index:1}
+.heart-big{position:absolute;left:50%;top:50%;width:230px;height:199px;margin:-100px 0 0 -115px;z-index:0;animation:beat 1.3s ease-in-out infinite;filter:drop-shadow(0 6px 0 rgba(43,33,64,.25))}
+.heart-big svg{width:100%;height:100%;display:block}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.14)}28%{transform:scale(1)}42%{transform:scale(1.1)}70%{transform:scale(1)}}
+#hearts{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fh{position:absolute;background-size:contain;background-repeat:no-repeat;image-rendering:pixelated;will-change:transform,opacity;opacity:0}
+.fh.up{bottom:-40px;animation:hup linear forwards}
+.fh.down{top:-40px;animation:hdown linear forwards}
+@keyframes hup{0%{transform:translate(0,0) rotate(-8deg);opacity:0}10%{opacity:.9}50%{transform:translate(18px,-50vh) rotate(8deg)}100%{transform:translate(-8px,-112vh) rotate(-8deg);opacity:0}}
+@keyframes hdown{0%{transform:translate(0,0) rotate(0deg);opacity:0}10%{opacity:.9}100%{transform:translate(14px,115vh) rotate(25deg);opacity:.9}}
+@media (prefers-reduced-motion:reduce){.heart-big{animation:none}#s1,.cloud,.ground,#bgLove{transition:none}}
+
+/* thanh nhắn tin */
+.composer{flex:none;display:flex;gap:8px;align-items:center;padding:8px;background:var(--paper);border-top:4px solid var(--ink)}
+.composer input{flex:1;min-width:0;height:44px;padding:0 12px;font:700 1rem 'Baloo 2',system-ui,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:0}
+.composer input::placeholder{color:#9a8fb3;font-weight:600}
+.composer input:focus{outline:3px solid var(--purple);outline-offset:1px}
+.composer button{flex:none;height:44px;min-width:64px;padding:0 14px;font:800 1.05rem 'Baloo 2',system-ui,sans-serif;color:var(--ink);background:var(--yellow);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);cursor:pointer;touch-action:manipulation}
+.composer button:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.composer button:disabled{background:#e4dfee;color:#9a8fb3;cursor:default}
+.composer button:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.chat{position:relative}
+.toast{position:absolute;left:10px;right:10px;bottom:68px;padding:8px 10px;background:var(--ink);color:#fff;font-weight:700;font-size:.9rem;line-height:1.3;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none;z-index:2}
+.toast.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
+.mention{font-weight:800;background:rgba(255,255,255,.6);padding:0 4px}
+.row.sticker{max-width:70%}
+.row.sticker img{display:block;width:clamp(110px,38vw,150px);height:auto;filter:drop-shadow(3px 3px 0 rgba(43,33,64,.3))}
+
+/* tên người nói: font hỗ trợ tiếng Việt (chữ Ĩ của NGHĨA), chỉ hiện ở tin đầu của mỗi lượt */
+.tag{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:.74rem;letter-spacing:.04em;line-height:1.2;padding:2px 7px}
+.row.cont{margin-top:-8px}
+
+/* Giang gửi sticker: nằm bên phải */
+.row.giang{align-self:flex-end;align-items:flex-end}
+.row.giang .who-line{justify-content:flex-end}
+.giang .b{background:#7de3c0}
+
+.skip-hint{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);text-align:center;font-weight:800;font-size:.95rem;color:#fff;text-shadow:2px 2px 0 var(--ink);pointer-events:none;z-index:3;animation:hintblink 1.8s ease-in-out infinite}
+@keyframes hintblink{50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.skip-hint{animation:none}}
+
+.row.sticker img.small{width:clamp(72px,22vw,96px);filter:none}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
+<div id="bgLove"></div>
 <div class="cloud c1"></div><div class="cloud c2"></div>
 <div class="ground"></div>
+<div id="hearts" aria-hidden="true"></div>
 
 <!-- Màn 1: đếm ngược + bấm mở quà -->
 <main class="screen locked" id="s1">
   <h1 class="px secret">? ? ?</h1>
-  <p class="sub secret">Có một bất ngờ đang chờ bà nè</p>
+  <p class="sub secret">Có một bất ngờ đang chờ em</p>
   <h1 class="px reveal">HAPPY<br>BIRTHDAY<span class="age">GIANG 18</span></h1>
   <div class="panel">
     <p class="cd-title" id="cdTitle">Thời gian để mở khóa</p>
@@ -191,7 +247,7 @@ h1 .age{display:block;color:var(--yellow);font-size:1.6em;margin-top:8px}
     </div>
   </div>
   <div class="mystery secret">?</div>
-  <div class="gift reveal" id="gift"><div class="lid"></div><div class="box"></div></div>
+  <div class="stage reveal"><div class="heart-big" id="heartBig" aria-hidden="true"></div><div class="gift" id="gift"><div class="lid"></div><div class="box"></div></div></div>
   <button class="btn" id="openBtn" disabled>CHƯA TỚI GIỜ</button>
   <p class="note" id="lockNote">Quà mở lúc 0h00 ngày 13/12 nha Giang</p>
 </main>
@@ -210,6 +266,12 @@ h1 .age{display:block;color:var(--yellow);font-size:1.6em;margin-top:8px}
       <div><b>Sinh nhật Giang</b><small id="status">Nghĩa, Wemmbu, Egg Chan</small></div>
     </div>
     <div class="msgs" id="msgs" aria-live="polite"></div>
+    <p class="skip-hint" id="skipHint">Chạm vào màn hình để xem tin tiếp theo</p>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="composer">
+      <input id="msgIn" type="text" placeholder="Nhắn tin..." maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="Nhắn tin">
+      <button id="sendBtn" type="button" disabled aria-label="Gửi tin nhắn">Gửi</button>
+    </div>
   </div>
 </main>
 
@@ -268,28 +330,80 @@ h1 .age{display:block;color:var(--yellow);font-size:1.6em;margin-top:8px}
   var btn = $('openBtn'), note = $('lockNote'), music = null;
 
   function pad(n){return String(n).padStart(2,'0')}
-  function unlock(){
-    $('s1').classList.remove('locked');
-    btn.disabled = false; btn.textContent = 'BẤM ĐỂ MỞ QUÀ';
-    note.textContent = testMode && Date.now() < TARGET ? 'Chế độ test: đã mở khóa' : 'Đến giờ rồi, mở quà đi Giang!';
-    if(testMode && Date.now() < TARGET) note.style.background = '#ffe9a8';
+  // ---- Tim pixel (SVG tự dựng, không cần file ảnh)
+  var HEART = ['..XXX...XXX..','.XXXXX.XXXXX.','XXXXXXXXXXXXX','XXXXXXXXXXXXX','XXXXXXXXXXXXX','.XXXXXXXXXXX.','..XXXXXXXXX..','...XXXXXXX...','....XXXXX....','.....XXX.....','......X......'];
+  function heartSVG(fill, outline, shine){
+    var o = '', f = '';
+    HEART.forEach(function(row, y){
+      var m, re = /X+/g;
+      while((m = re.exec(row))){
+        var x = m.index, w = m[0].length;
+        o += '<rect x="'+(x-1)+'" y="'+y+'" width="'+(w+2)+'" height="1"/><rect x="'+x+'" y="'+(y-1)+'" width="'+w+'" height="1"/><rect x="'+x+'" y="'+(y+1)+'" width="'+w+'" height="1"/>';
+        f += '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="1"/>';
+      }
+    });
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 15 13" shape-rendering="crispEdges"><g fill="'+outline+'">'+o+'</g><g fill="'+fill+'">'+f+'</g>'
+      + (shine ? '<g fill="#fff" opacity=".85"><rect x="2" y="1" width="2" height="1"/><rect x="1" y="2" width="1" height="1"/></g>' : '') + '</svg>';
   }
-  function tick(){
+  $('heartBig').innerHTML = heartSVG('#ff5fa8', '#2b2140', true);
+  var HURI = ['#ff5fa8','#ff8fc7','#ffffff','#ff3d8b','#ffd1e8'].map(function(c){
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(heartSVG(c, '#2b2140', false));
+  });
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var heartLayer = $('hearts');
+  function spawnHeart(kind){
+    if(heartLayer.childElementCount > 45) return;
+    var d = document.createElement('i'), sz = 14 + Math.floor(Math.random()*4)*6;
+    d.className = 'fh ' + kind;
+    d.style.left = (Math.random()*96) + 'vw';
+    d.style.width = sz + 'px'; d.style.height = Math.round(sz*13/15) + 'px';
+    d.style.backgroundImage = 'url("' + HURI[Math.floor(Math.random()*HURI.length)] + '")';
+    d.style.animationDuration = (kind === 'up' ? 6 + Math.random()*5 : 4 + Math.random()*4) + 's';
+    d.addEventListener('animationend', function(){ d.remove(); });
+    heartLayer.appendChild(d);
+  }
+  function startHearts(){
+    if(reduceMotion) return;
+    for(var i = 0; i < 8; i++){ (function(i){ setTimeout(function(){ spawnHeart(i % 2 ? 'up' : 'down'); }, i*180); })(i); }
+    setInterval(function(){ spawnHeart('up'); }, 650);     // tim bay lên
+    setInterval(function(){ spawnHeart('down'); }, 420);   // mưa tim rơi
+  }
+
+  // ---- Hết giờ: đồng hồ đứng yên ở 00, màn hiện tại mờ đi, nền hồng + màn mới hiện rõ
+  var revealed = false;
+  function reveal(hold, instant){
+    if(revealed) return; revealed = true;
+    var s1 = $('s1'), isTest = testMode && Date.now() < TARGET;
+    function swap(){
+      s1.classList.remove('locked');
+      btn.disabled = false; btn.textContent = 'BẤM ĐỂ MỞ QUÀ';
+      note.textContent = isTest ? 'Chế độ test: đã mở khóa' : 'Hết giờ rồi nè. Thương em lắm, nhưng sổ nợ vẫn còn đó nha :>';
+      note.style.background = isTest ? '#ffe9a8' : '';
+    }
+    if(instant){ document.body.classList.add('love'); swap(); startHearts(); return; }
+    setTimeout(function(){
+      document.body.classList.add('love'); startHearts();
+      s1.classList.add('fading');
+      setTimeout(function(){ swap(); setTimeout(function(){ s1.classList.remove('fading'); }, 60); }, 900);
+    }, hold);
+  }
+  function tick(first){
     var left = TARGET - Date.now();
     if(left <= 0){
-      ['d','h','m','s'].forEach(function(k){$(k).textContent='00'});
+      ['d','h','m','s'].forEach(function(k){ $(k).textContent = '00'; });
       $('cdTitle').textContent = 'Sinh nhật Giang tới rồi!';
-      unlock(); return false;
+      reveal(first ? 0 : 1800, !!first);
+      return false;                      // dừng đồng hồ: đứng yên ở 00:00:00:00
     }
     var s = Math.floor(left/1000);
     $('d').textContent = pad(Math.floor(s/86400));
     $('h').textContent = pad(Math.floor(s%86400/3600));
     $('m').textContent = pad(Math.floor(s%3600/60));
     $('s').textContent = pad(s%60);
-    if(testMode) unlock();
     return true;
   }
-  if(tick()){ var t = setInterval(function(){ if(!tick()) clearInterval(t); },1000); }
+  if(testMode && Date.now() < TARGET) reveal(1200, false);
+  if(tick(true)){ var t = setInterval(function(){ if(!tick(false)) clearInterval(t); }, 1000); }
 
   // Pháo giấy pixel (hình vuông pastel)
   var cv = $('fx'), cx = cv.getContext('2d'), parts = [], running = false;
@@ -317,54 +431,81 @@ h1 .age{display:block;color:var(--yellow);font-size:1.6em;margin-top:8px}
 
   // Nội dung chat: me = Nghĩa, wem = Wemmbu, egg = Egg Chan
   // TODO: thay câu của Wemmbu / Egg Chan bằng câu thật nếu nhớ
-  var SCRIPT = [
-    {w:'me', t:'Ê mọi người, hôm nay sinh nhật Giang nè'},
-    {w:'wem', t:'Ồ thiệt hả? Mấy tuổi rồi vậy?'},
-    {w:'me', t:'18 đó'},
-    {w:'egg', t:'Trời, thành người lớn rồi luôn hả'},
-    {w:'wem', t:'Vậy là hết được lấy cớ "em còn nhỏ" rồi nha Giang'},
-    {w:'egg', t:'Mà dạo này Giang đâu rồi? Lâu rồi không thấy tăm hơi'},
-    {w:'me', t:'Năm cuối cấp, bận thi lắm'},
-    {w:'wem', t:'Bận thi hay bận vẽ cho người khác vậy?'},
-    {w:'egg', t:'Chắc lịch commission kín tới tận kỳ thi luôn rồi'},
-    {w:'me', t:'Đúng rồi đó. Vẽ cho khách thì có thời gian, vẽ cho anh thì "để sau nha"'},
-    {w:'egg', t:'Ouch. Anh Nghĩa bị đẩy xuống cuối hàng chờ rồi'},
-    {w:'wem', t:'Chắc anh cầm số thứ tự cuối cùng luôn đó'},
-    {w:'me', t:'Anh không giận đâu. Anh ghi vào sổ nợ thôi'},
-    {w:'egg', t:'Sổ nợ có tính lãi không anh?'},
-    {w:'me', t:'Có chứ. Lãi tình cảm, mỗi ngày không được vẽ là cộng thêm một chút'},
-    {w:'wem', t:'Lãi tình cảm là lãi kép đó nha. Giang liệu hồn'},
-    {w:'egg', t:'Trả bằng tranh hay trà sữa đều được hết á'},
-    {w:'me', t:'Nghiêm túc nha, thi xong rồi tính. Giờ lo học đi'},
-    {w:'wem', t:'Học đi Giang, đừng để tụi này spawn creeper trước cửa phòng'},
-    {w:'egg', t:'Nhớ ngủ đủ nữa nha. Trong Minecraft mà không ngủ là phantom bay ra cắn đó'},
-    {w:'wem', t:'Ngoài đời cũng vậy. Thức khuya vẽ commission là phantom biết liền'},
-    {w:'me', t:'Phantom ngoài đời là quầng thâm với cái lưng đau đó em'},
-    {w:'egg', t:'Bị cắn vài lần là điểm thi bay luôn á'},
-    {w:'wem', t:'Có giường sẵn rồi mà không ngủ, phantom đâu có tội'},
-    {w:'me', t:'Nghe chưa Giang? Ngủ sớm đi, không là phantom ghé thăm đó'},
-    {w:'me', t:'Cố lên nha, anh tin em làm được'},
-    {w:'wem', t:'Nhớ ghi trong bill: khách hàng đầu tiên là anh Nghĩa'},
-    {w:'me', t:'Chúc em tuổi 18 đậu đại học, ví đầy commission, và lúc nào cũng có hứng vẽ'},
-    {w:'egg', t:'Sinh nhật vui nha Giang!'},
-    {w:'wem', t:'Happy birthday!'},
-    {w:'me', t:'Sinh nhật vui nha em! - Nghĩa'}
+  var RAW = [
+    {w:'me', t:'Ê hai đứa, hôm nay sinh nhật bé nợ tranh anh nè @All'},
+    {w:'wem', t:'Ai? Cái bạn bận thi mà vẫn rảnh vẽ cho thiên hạ hả?'},
+    {w:'egg', t:'À nhớ rồi, họa sĩ của mọi người trừ anh Nghĩa'},
+    {w:'me', t:'Đúng người đó. Hôm nay 18 tuổi rồi nha'},
+    {w:'wem', t:'18 mà nợ tranh vẫn chưa trả. Nợ cũng lớn theo tuổi luôn rồi'},
+    {w:'egg', t:'Giờ thành người lớn rồi, hết được giả vờ "em còn nhỏ, em chưa kịp vẽ" nha Giang'},
+    {w:'me', t:'Năm cuối cấp bận thi lắm mà. Bận tới mức vẽ cho anh thì không có thời gian, vẽ cho khách thì có', s:'sticker1.png'},
+    {w:'wem', t:'Thời gian công bằng với mọi người, trừ anh Nghĩa'},
+    {w:'egg', t:'Lịch commission kín tới tận kỳ thi, còn lịch của anh Nghĩa ghi "để sau nha"'},
+    {w:'me', t:'@Egg Chan, nhắc nhẹ thôi, anh nghe được đó', s:'sticker2.png'},
+    {w:'egg', t:'Nhắc to cho Giang nghe. Giang đang đọc mà'},
+    {w:'giang', s:'sticker10.png'},
+    {w:'wem', t:'Giang đọc rồi mà im re, chắc đang tính vẽ trả nợ'},
+    {w:'egg', t:'Hay đang vẽ cho khách khác rồi'},
+    {w:'giang', s:'sticker9.png'},
+    {w:'me', t:'Anh không giận đâu. Anh ghi sổ nợ thôi', s:'sticker3.png'},
+    {w:'wem', t:'Sổ nợ có tính lãi không?'},
+    {w:'me', t:'Có chứ. Lãi tình cảm, mỗi ngày không được vẽ là cộng thêm một chút', s:'sticker4.png'},
+    {w:'egg', t:'Lãi kép nữa đó. Giang liệu hồn'},
+    {w:'wem', t:'Giang thức khuya vẽ commission hoài, coi chừng phantom'},
+    {w:'egg', t:'Trong Minecraft không ngủ là phantom bay ra cắn. Ngoài đời là quầng thâm với cái lưng đau'},
+    {w:'me', t:'Phantom ngoài đời tên là deadline. Giang né không nổi đâu', s:'sticker5.png'},
+    {w:'wem', t:'Giang ngủ sớm đi, không là phantom đòi nợ giùm anh Nghĩa luôn'},
+    {w:'egg', t:'Phantom cắn thì đau, anh Nghĩa đòi nợ còn đau hơn'},
+    {w:'me', t:'Nói xấu anh vừa thôi', s:'sticker6.png'},
+    {w:'wem', t:'Nói thật mà'},
+    {w:'me', t:'Thôi nghiêm túc. Thi xong muốn vẽ bao nhiêu cũng được, nhớ vẽ cho anh trước', s:'sticker7.png'},
+    {w:'egg', t:'Anh là khách hàng đầu tiên, mà tới giờ chưa thấy bản phác thảo nào luôn'},
+    {w:'wem', t:'Khách hàng VIP chỉ được ghi nợ thôi, không được giao hàng'},
+    {w:'me', t:'Chúc em tuổi 18 đậu đại học, ví đầy commission, tay không đau, và không bị creeper nổ lúc đang vẽ dở'},
+    {w:'wem', t:'Chúc Giang vẽ thật nhiều tranh. Của người khác cũng được, nhưng chừa một bức cho anh Nghĩa'},
+    {w:'egg', t:'Sinh nhật vui nha Giang! Tranh trả nợ nhớ gửi đúng hạn'},
+    {w:'wem', t:'Happy birthday! Nợ vẫn còn đó nha'},
+    {w:'me', t:'Sinh nhật vui nha em! Thương em lắm, nhưng vẫn ghi sổ nợ :> - Nghĩa', s:'sticker8.png'}
   ];
-  var NAMES = {wem:'Wemmbu', egg:'Egg Chan'}, TAGCOL = {wem:'#b38cff', egg:'#ffd93d'}, IMGS = {wem:'wemmbu.png', egg:'eggchan.png'};
+  // Không dùng dấu chấm: câu nào có dấu chấm thì tách thành ô chat mới; "s" là sticker gửi ngay sau tin đó
+  var SCRIPT = [];
+  RAW.forEach(function(m){
+    if(m.t) m.t.split(/\.\s+/).forEach(function(part){
+      part = part.replace(/\.+$/, '').trim();
+      if(part) SCRIPT.push({w:m.w, t:part});
+    });
+    if(m.s) SCRIPT.push({w:m.w, s:m.s});
+  });
+  var NAMES = {me:'Nghĩa', wem:'Wemmbu', egg:'Egg Chan', giang:'Giang'}, TAGCOL = {me:'#ff8fc7', wem:'#b38cff', egg:'#ffd93d', giang:'#7de3c0'}, IMGS = {wem:'wemmbu.png', egg:'eggchan.png'};
+  var STICKER_DIM = {'sticker1.png':[284,300],'sticker2.png':[262,300],'sticker3.png':[300,290],'sticker4.png':[253,300],'sticker5.png':[300,294],'sticker6.png':[300,245],'sticker7.png':[300,294],'sticker8.png':[300,294],'sticker9.png':[300,288],'sticker10.png':[240,240]};
+  var STICKER_CLASS = {'sticker10.png':'small'};   // giữ nền trắng, hiện nhỏ
+  function fillBubble(b, text){
+    b.textContent = '';
+    text.split(/(@All|@Egg Chan|@Wemmbu|@Giang)/).forEach(function(part){
+      if(!part) return;
+      if(part.charAt(0) === '@'){ var sp = document.createElement('span'); sp.className = 'mention'; sp.textContent = part; b.appendChild(sp); }
+      else b.appendChild(document.createTextNode(part));
+    });
+  }
+  var chatSkip = null;
   function startChat(){
-    var box = $('msgs'), status = $('status'), i = 0, has = {};
+    var box = $('msgs'), status = $('status'), i = 0, has = {}, lastWho = '';
+    var revealTimer = null, gapTimer = null, pending = null, done = false;
     ['wem','egg'].forEach(function(k){ var t = new Image(); t.onload = function(){ has[k] = true; }; t.src = IMGS[k]; });
     function atBottom(){ return box.scrollHeight - box.scrollTop - box.clientHeight < 140; }
     function end(){ box.scrollTo({top: box.scrollHeight, behavior:'smooth'}); }
     function next(){
+      gapTimer = null;
       if(i >= SCRIPT.length){
+        done = true; pending = null; $('skipHint').classList.add('hidden');
         status.textContent = 'Nghĩa, Wemmbu, Egg Chan'; burst(140);
         setTimeout(showNotif, 1800);
         return;
       }
-      var m = SCRIPT[i++], row = document.createElement('div');
-      row.className = 'row ' + m.w;
-      if(m.w !== 'me'){
+      var m = SCRIPT[i++], row = document.createElement('div'), cont = (m.w === lastWho);
+      lastWho = m.w;
+      row.className = 'row ' + m.w + (m.s ? ' sticker' : '') + (cont ? ' cont' : '');
+      if(!cont){
         var wl = document.createElement('div'); wl.className = 'who-line';
         var img = null; if(has[m.w]){ img = new Image(); img.src = IMGS[m.w]; img.alt = ''; }
         var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = NAMES[m.w].toUpperCase();
@@ -377,14 +518,34 @@ h1 .age{display:block;color:var(--yellow);font-size:1.6em;margin-top:8px}
       row.appendChild(b); box.appendChild(row);
       status.textContent = (NAMES[m.w] || 'Nghĩa') + ' đang nhập...';
       if(stick) end();
-      setTimeout(function(){
+      function reveal(){
+        clearTimeout(revealTimer); pending = null;
         var stick2 = atBottom();
-        b.textContent = m.t; if(stick2) end();
-        setTimeout(next, 900);
-      }, Math.min(3000, 1000 + m.t.length * 35));
+        if(m.s){
+          var im = new Image(); im.alt = 'Sticker'; var d = STICKER_DIM[m.s];
+          if(d){ im.width = d[0]; im.height = d[1]; }
+          im.onload = function(){ if(stick2) end(); };
+          if(STICKER_CLASS[m.s]) im.className = STICKER_CLASS[m.s];
+          im.src = m.s; row.replaceChild(im, b);
+        } else { fillBubble(b, m.t); }
+        if(stick2) end();
+        gapTimer = setTimeout(next, m.s ? 1200 : 900);
+      }
+      pending = reveal;
+      revealTimer = setTimeout(reveal, m.s ? 800 : Math.min(3000, 1000 + m.t.length * 35));
     }
-    setTimeout(next, 900);
+    // Chạm vào màn hình: bỏ qua dấu "..." và gửi luôn tin đang chờ (chạm lúc nghỉ giữa hai tin thì sang tin kế tiếp)
+    chatSkip = function(){
+      if(done) return;
+      if(pending){ pending(); }
+      else if(gapTimer){ clearTimeout(gapTimer); next(); if(pending) pending(); }
+    };
+    gapTimer = setTimeout(next, 900);
   }
+  $('s2').addEventListener('click', function(e){
+    if(e.target.closest && e.target.closest('.composer')) return;
+    if(chatSkip) chatSkip();
+  });
 
 
   // Intro trước khi chat (kiểu "Hi You / Cậu biết gì chưa?")
@@ -409,6 +570,21 @@ h1 .age{display:block;color:var(--yellow);font-size:1.6em;margin-top:8px}
     }
     show();
   }
+
+  // ---- Ô nhắn tin chỉ để trông giống thật: bấm Gửi không đăng tin lên khung chat
+  var toastTimer = null;
+  function fakeSend(){
+    var inp = $('msgIn'); if(!inp.value.trim()) return;
+    var t = $('toast');
+    t.textContent = 'Tin nhắn không gửi được ở đây đâu nha. Muốn nhắn thật thì nhắn riêng cho anh Nghĩa :>';
+    t.classList.add('show'); clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 3500);
+  }
+  $('msgIn').addEventListener('input', function(){ $('sendBtn').disabled = !this.value.trim(); });
+  $('msgIn').addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); fakeSend(); }
+  });
+  $('sendBtn').addEventListener('click', fakeSend);
 
   // ---- Thông báo kiểu điện thoại khi chat xong
   function ping(){
@@ -465,7 +641,7 @@ h1 .age{display:block;color:var(--yellow);font-size:1.6em;margin-top:8px}
       .from('.profile-picture', 0.5, {scale:3.5, opacity:0, x:25, y:-25, rotationZ:-45}, '-=2')
       .from('.hat', 0.5, {x:-100, y:350, rotation:-180, opacity:0})
       .staggerFrom('.wish-hbd span', 0.7, {opacity:0, y:-50, rotation:150, skewX:'30deg', ease:Elastic.easeOut.config(1, 0.5)}, 0.1)
-      .staggerFromTo('.wish-hbd span', 0.7, {scale:1.4, rotationY:150}, {scale:1, rotationY:0, color:'#ff69b4', ease:Expo.easeOut}, 0.1, 'party')
+      .staggerFromTo('.wish-hbd span', 0.7, {scale:1.4, rotationY:150}, {scale:1, rotationY:0, color:'#d81b72', ease:Expo.easeOut}, 0.1, 'party')
       .from('.wish h5', 0.5, {opacity:0, y:10, skewX:'-15deg'}, 'party')
       .staggerTo('.eight svg', 1.5, {visibility:'visible', opacity:0, scale:80, repeat:3, repeatDelay:1.4}, 0.3)
       .staggerFrom('.nine p', 1, T, 1.2, 'party+=1.5')
