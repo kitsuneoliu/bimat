@@ -533,7 +533,7 @@
                ['angry','Giận rồi','gian-roi'],['wow','Lấp lánh','lap-lanh'],['huff','Dỗi','doi'],['what','Ngạc nhiên','ngac-nhien'],['dizzy','Chóng mặt','chong-mat']];
   // 2 ô đặc biệt phía trên album: chưa có ảnh thật, chỉ cần đổi "src" khi có ảnh (vd 'images/special1.jpg')
   var SPECIAL = [
-    {cap:'Ảnh đặc biệt 1', src:null},
+    {cap:'Ảnh đặc biệt 1', src:'images/special-1.png'},
     {cap:'Ảnh đặc biệt 2', src:null}
   ];
   function albumFile(i){ return 'be-toc-tim-' + pad(i+1) + '-' + ALBUM[i][2] + '.png'; }
