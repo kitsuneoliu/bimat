@@ -138,10 +138,10 @@
     {w:'wem', t:'Ai? Cái bạn bận thi mà vẫn rảnh vẽ cho thiên hạ hả?'},
     {w:'egg', t:'À nhớ rồi, họa sĩ của mọi người trừ anh Nghĩa'},
     {w:'giang', s:'g_what.webp'},
-    {w:'me', t:'Đúng người đó. Hôm nay 18 tuổi rồi nha'},
+    {w:'me', t:'Đúng người đó. Hôm nay 17 tuổi rồi nha'},
     {w:'wem', t:'Chúc mừng sinh nhật Giang! Mong năm nay nợ ít hơn năm ngoái'},
     {w:'giang', s:'g_happy.webp'},
-    {w:'wem', t:'18 mà nợ tranh vẫn chưa trả. Nợ cũng lớn theo tuổi luôn rồi'},
+    {w:'wem', t:'17 mà nợ tranh vẫn chưa trả. Nợ cũng lớn theo tuổi luôn rồi'},
     {w:'giang', s:'g_angry.webp'},
     {w:'egg', t:'Giờ thành người lớn rồi, hết được giả vờ "em còn nhỏ, em chưa kịp vẽ" nha Giang'},
     {w:'me', t:'Năm cuối cấp bận thi lắm mà. Bận tới mức vẽ cho anh thì không có thời gian, vẽ cho khách thì có', s:'sticker1.webp'},
@@ -171,7 +171,7 @@
     {w:'egg', t:'Anh là khách hàng đầu tiên, mà tới giờ chưa thấy bản phác thảo nào luôn'},
     {w:'wem', t:'Khách hàng VIP chỉ được ghi nợ thôi, không được giao hàng'},
     {w:'giang', s:'g_wink.webp'},
-    {w:'me', t:'Chúc em tuổi 18 đậu đại học, ví đầy commission, tay không đau, và không bị creeper nổ lúc đang vẽ dở'},
+    {w:'me', t:'Chúc em tuổi 17 đậu đại học, ví đầy commission, tay không đau, và không bị creeper nổ lúc đang vẽ dở'},
     {w:'giang', s:'g_wow.webp'},
     {w:'wem', t:'Chúc Giang vẽ thật nhiều tranh. Của người khác cũng được, nhưng chừa một bức cho anh Nghĩa'},
     {w:'egg', t:'Sinh nhật vui nha Giang! Tranh trả nợ nhớ gửi đúng hạn'},
@@ -285,7 +285,7 @@
   var INTRO = [
     {h:'Hi Giang', p:'Em biết gì chưa?'},
     {p:'Hôm nay là ngày gì nhỉ?'},
-    {h:'18', p:'Hôm nay em tròn 18 tuổi rồi đó!'},
+    {h:'17', p:'Hôm nay em tròn 17 tuổi rồi đó!'},
     {p:'Có mấy người muốn nhắn cho em nè'}
   ];
   // Mỗi đoạn chữ: khóa click 0,5s đầu (click sớm bị bỏ qua, không hủy đồng hồ),
@@ -777,7 +777,7 @@
 
     // 6) lời nhắn
     var txt = mk('rm-text'); txt.style.top = (cy + 150) + 'px';
-    txt.innerHTML = '<b>Gửi Giang</b><span>18 tuổi rồi nè ♡</span>';
+    txt.innerHTML = '<b>Gửi Giang</b><span>17 tuổi rồi nè ♡</span>';
     txt.animate([{opacity:0, transform:'translate(-50%,14px)'},{opacity:1, transform:'translate(-50%,0)', offset:.2},
                  {opacity:1, transform:'translate(-50%,0)', offset:.8},{opacity:0, transform:'translate(-50%,-8px)'}],
                 {duration:1300, delay:2200, fill:'both'});
