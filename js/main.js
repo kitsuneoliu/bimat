@@ -486,20 +486,15 @@
       .staggerFromTo('.wish-hbd span', 0.7, {scale:1.4, rotationY:150}, {scale:1, rotationY:0, color:'#d81b72', ease:Expo.easeOut}, 0.06, 'party')
       .from('.wish h5', 0.5, {opacity:0, y:10, skewX:'-15deg'}, 'party')
       .add(discBurst, 'party')
-      .staggerFrom('.nine p:not(.last-smile)', 0.9, T, 0.8, 'party+=2.5')
-      .from('.last-smile', 0.5, T, '+=0.4')
-      .to('.last-smile', 0.5, {rotation:90}, '+=0.3')
-      .fromTo('#giftBtn', 0.7, {autoAlpha:0, y:24, scale:0.85}, {autoAlpha:1, y:0, scale:1, ease:'back.out(1.7)'}, '+=0.3');
-    function replay(){ outroWaiting = false; clearHint(); outroClearAuto(); discs.length = 0; tl.restart(); }
-    var rp = $('replay');
-    rp.addEventListener('click', replay);
-    rp.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); replay(); } });
+      .staggerFrom('.nine p:not(.last-smile)', 0.7, T, 0.5, 'party+=1')
+      .from('.last-smile', 0.4, T, '-=0.2')
+      .to('.last-smile', 0.4, {rotation:90}, '-=0.1')
+      .fromTo('#giftBtn', 0.6, {autoAlpha:0, y:24, scale:0.85}, {autoAlpha:1, y:0, scale:1, ease:'back.out(1.7)'}, '-=0.25');
   }
   function fallbackOutro(){
     var root = $('s4');
     ['five','seven'].forEach(function(c){ var e = root.querySelector('.'+c); if(e) e.style.display = 'none'; });
     root.querySelector('.wish-hbd').textContent = 'Happy Birthday!';
-    $('replay').style.display = 'none';
     root.style.visibility = 'visible';
   }
   function startOutro(){
@@ -508,11 +503,11 @@
   // bấm vào bất kỳ đâu để xem lời nhắn tiếp theo của màn cuối
   document.addEventListener('click', function(e){
     if(!outroWaiting) return;
-    if(e.target.closest && e.target.closest('#replay, #giftBtn')) return;
+    if(e.target.closest && e.target.closest('#giftBtn')) return;
     outroNext(false);
   });
   document.addEventListener('keydown', function(e){
-    if((e.key === 'Enter' || e.key === ' ') && !(e.target.closest && e.target.closest('button, #replay, input'))){
+    if((e.key === 'Enter' || e.key === ' ') && !(e.target.closest && e.target.closest('button, input'))){
       if(outroWaiting){ e.preventDefault(); outroNext(false); } else if(introAdvance && !$('s3').classList.contains('hidden')){ e.preventDefault(); introAdvance(); }
     }
   });
