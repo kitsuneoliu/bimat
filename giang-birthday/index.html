@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bí mật</title>
+<meta name="theme-color" content="#8fd3ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Press+Start+2P&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Press+Start+2P&display=swap"></noscript>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="bgLove"></div>
+<div class="cloud c1"></div><div class="cloud c2"></div>
+<div class="ground"></div>
+<div id="hearts" aria-hidden="true"></div>
+
+<!-- Màn 1: đếm ngược + bấm mở quà -->
+<main class="screen locked" id="s1">
+  <h1 class="px secret">? ? ?</h1>
+  <p class="sub secret">Có một bất ngờ đang chờ bà</p>
+  <h1 class="px reveal">HAPPY<br>BIRTHDAY<span class="age">GIANG 18</span></h1>
+  <div class="panel">
+    <p class="cd-title" id="cdTitle">Thời gian để mở khóa</p>
+    <div class="cd" id="cd">
+      <div><b id="d">00</b><small>ngày</small></div>
+      <div><b id="h">00</b><small>giờ</small></div>
+      <div><b id="m">00</b><small>phút</small></div>
+      <div><b id="s">00</b><small>giây</small></div>
+    </div>
+  </div>
+  <div class="mystery secret">?</div>
+  <div class="stage reveal"><div class="heart-big" id="heartBig" aria-hidden="true"></div><div class="gift" id="gift"><div class="lid"></div><div class="box"></div></div></div>
+  <button class="btn" id="openBtn" disabled>CHƯA TỚI GIỜ</button>
+  <p class="note" id="lockNote">Quà mở lúc 0h00 ngày 13/12 nha Giang</p>
+</main>
+
+<!-- Màn 3: intro trước khi chat (nút bắn pháo giấy nằm ở đây) -->
+<main class="screen hidden" id="s3">
+  <div class="intro" id="introText" aria-live="polite"></div>
+  <button class="btn hidden" id="boom">BẮN PHÁO GIẤY</button>
+</main>
+
+<!-- Màn 2: khung chat cỡ điện thoại, cuộn bên trong -->
+<main class="screen top hidden" id="s2">
+  <div class="chat">
+    <div class="chat-head">
+      <div class="ava">18</div>
+      <div><b>Sinh nhật Giang</b><small id="status">Nghĩa, Wemmbu, Egg Chan</small></div>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="composer">
+      <input id="msgIn" type="text" placeholder="Nhắn tin..." maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="Nhắn tin">
+      <button id="sendBtn" type="button" disabled aria-label="Gửi tin nhắn">Gửi</button>
+    </div>
+  </div>
+  <p class="skip-hint" id="skipHint">Chạm vào màn hình để xem tin nhắn tiếp theo</p>
+</main>
+
+<!-- Thông báo kiểu điện thoại, hiện khi chat xong -->
+<button class="notif hidden" id="notif" type="button" aria-label="Mở tin nhắn mới từ Nghĩa">
+  <span class="ico">N</span>
+  <span class="nt"><b>Nghĩa <small>bây giờ</small></b><span>Còn một điều nữa nè Giang, mở ra xem nha</span></span>
+</button>
+
+<!-- Màn cuối: lấy từ đoạn "Lúc đầu tớ muốn gọi cho cậu" trở đi của trang mẫu -->
+<section id="s4" aria-live="polite">
+  <div class="five">
+    <p class="idea-1">Lúc đầu anh muốn gọi cho em</p>
+    <p class="idea-2">Nhưng sau đó anh đã dừng lại.</p>
+    <p class="idea-3">Anh nhận ra, anh muốn làm một điều gì đó<br><strong>đặc biệt</strong>.</p>
+    <p class="idea-4">Bởi vì,</p>
+    <p class="idea-5">Em là người rất đặc biệt <span>:)</span></p>
+    <p class="idea-6"><span>Happy </span><span>Birthday!</span></p>
+  </div>
+  <div class="six">
+    <div class="pics">
+      <img data-src="images/tho.webp" width="360" height="360" decoding="async" alt="" class="profile-picture">
+      <img data-src="images/cake.webp" width="360" height="360" decoding="async" alt="" class="hat">
+    </div>
+    <div class="wish">
+      <h3 class="wish-hbd">Happy Birthday!</h3>
+      <h5 class="wishText">Chúc em có một sinh nhật ngọt ngào, thi thật tốt, và đừng quên vẽ trả nợ anh nha :)</h5>
+    </div>
+  <div class="nine">
+    <p>Được rồi, giờ nhắn lại cho anh biết em có thích không nha.</p>
+    <p id="replay" role="button" tabindex="0">Hoặc nhấn vào đây, nếu em muốn xem lại.</p>
+    <p class="last-smile">:)</p>
+    <button class="btn" id="giftBtn" type="button">Bấm để nhận món quà bất ngờ của Nghĩa</button>
+  </div>
+  </div>
+  <div class="seven"><div class="baloons"></div></div>
+</section>
+
+<!-- Album quà của Nghĩa: 10 bé tóc tím -->
+<section class="album hidden" id="s5" aria-label="Album quà sinh nhật">
+  <div class="album-head">
+    <p class="album-kicker">GIFT</p>
+    <h2>Món quà bất ngờ của Nghĩa</h2>
+    <p>10 bé tóc tím, mỗi bé một tâm trạng. Quà đây nha, còn nợ tranh thì vẫn còn đó :></p>
+  </div>
+  <div class="album-grid" id="albumGrid"></div>
+  <div class="album-foot">
+    <button class="btn" id="dlBtn" type="button">Tải ảnh đẹp về (10 ảnh)</button>
+    <p class="album-note" id="dlNote">Chạm vào ảnh để xem to và tải riêng. Nút trên tải cả 10 ảnh (.png)</p>
+  </div>
+</section>
+
+<!-- Xem to ảnh album -->
+<div class="lightbox hidden" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh">
+  <button class="lb-x" id="lbClose" type="button" aria-label="Đóng">X</button>
+  <img id="lbImg" alt="">
+  <p class="lb-cap" id="lbCap"></p>
+  <div class="lb-row">
+    <button class="btn nav" id="lbPrev" type="button" aria-label="Ảnh trước">&lsaquo;</button>
+    <a class="btn" id="lbDl" href="#" download>Tải ảnh này (.png)</a>
+    <button class="btn nav" id="lbNext" type="button" aria-label="Ảnh sau">&rsaquo;</button>
+  </div>
+  <p class="lb-tip">Không tải được thì nhấn giữ vào ảnh rồi chọn Lưu ảnh nhé</p>
+</div>
+
+<!-- Chữ nhắc nổi bật: hiện nếu 3 giây không bấm -->
+<div class="tap-hint hidden" id="tapHint" role="status"><span class="tap-dot" aria-hidden="true"></span>Bấm vào bất kỳ đâu trên màn hình để xem lời nhắn tiếp theo</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
