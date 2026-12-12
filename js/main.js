@@ -868,16 +868,18 @@
               setTimeout(showNotif, 2000);
             }, 1000);
           }
+          function restoreVol(){ musicTo(MUSIC_VOL * CHAT_VOL, 900); }   // nhạc từ từ to lại ngay khi voice dừng/kết thúc, không đợi tới đâu khác
           function after(){
+            restoreVol();
             if(finished) return; finished = true;
             btn.classList.remove('playing'); btn.classList.add('heard'); hint.classList.add('hidden');
-            musicTo(MUSIC_VOL * CHAT_VOL, 1200); paint();
+            paint();
             setTimeout(giangReplies, 700);
           }
           VOICE.addEventListener('timeupdate', paint);
           VOICE.addEventListener('ended', function(){ VOICE.currentTime = 0; paint(); after(); });
           VOICE.addEventListener('error', after);
-          VOICE.addEventListener('pause', function(){ btn.classList.remove('playing'); if(!finished) musicTo(MUSIC_VOL * CHAT_VOL, 400); });
+          VOICE.addEventListener('pause', function(){ btn.classList.remove('playing'); restoreVol(); });
           VOICE.addEventListener('play', function(){ btn.classList.add('playing'); btn.classList.remove('fresh'); hint.classList.add('hidden'); musicTo(MUSIC_VOL * .06, 400); });
           btn.classList.add('fresh');
           btn.addEventListener('click', function(e){
