@@ -39,6 +39,23 @@
       .then(function(a){ return new Promise(function(ok, no){ actx.decodeAudioData(a, ok, no); }); });
     sprite.catch(function(){});
   }
+  // ---- Tải trước gần như mọi ảnh + tiếng còn lại ngay từ khi mở trang (không đợi bấm "Chạm để vào"):
+  //   tận dụng vài giây đầu (đọc chữ trên nút, loay hoay bấm) để tải xong hết, vào mạng yếu hay mất mạng giữa chừng vẫn chạy mượt
+  var PRELOAD_CACHE = [];
+  function preloadAll(){
+    var STK = ['sticker1.webp','sticker2.webp','sticker3.webp','sticker4.webp','sticker5.webp','sticker6.webp','sticker7.webp','sticker8.webp','sticker9.webp','sticker10.webp',
+      'g_happy.webp','g_wink.webp','g_love.webp','g_cry.webp','g_sleep.webp','g_angry.webp','g_wow.webp','g_huff.webp','g_what.webp','g_dizzy.webp'];
+    var STK_HD = ['g_happy.png','g_wink.png','g_love.png','g_cry.png','g_sleep.png','g_angry.png','g_wow.png','g_huff.png','g_what.png','g_dizzy.png'];
+    var IMG = ['images/wemmbu-avatar.webp','images/cake.webp','images/tho.webp','images/special-1.png','images/special-1-thumb.webp','images/special-2.png','images/special-2-thumb.webp'];
+    var AUD = ['audio/HPBD.mp3','audio/pickaxe-land.mp3','audio/wemmbu-voice.mp3'];
+    STK.forEach(function(f){ var im = new Image(); im.src = 'stickers/' + f; PRELOAD_CACHE.push(im); });
+    STK_HD.forEach(function(f){ var im = new Image(); im.src = 'stickers/hd/' + f; PRELOAD_CACHE.push(im); });
+    IMG.forEach(function(f){ var im = new Image(); im.src = f; PRELOAD_CACHE.push(im); });
+    AUD.forEach(function(f){ try{ fetch(f).catch(function(){}); }catch(e){} });
+    warmMusic();
+  }
+  if(document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(preloadAll, 0);
+  else document.addEventListener('DOMContentLoaded', preloadAll);
   // phát 1 tiếng, gọi done() khi phát xong; trả về hàm để tắt nhanh
   function play(name, done, delay, onstart){
     delay = delay || 0;
