@@ -8,8 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&display=swap"></noscript>
-<link rel="preload" as="font" type="font/woff2" href="fonts/vt323-latin-400-normal.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/vt323-vietnamese-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -68,10 +66,33 @@
   <p class="skip-hint" id="skipHint">Chạm vào màn hình để xem tin nhắn tiếp theo</p>
 </main>
 
+<!-- Màn nhắn riêng: chỉ có Wemmbu và Giang, hiện sau khi chat nhóm kết thúc -->
+<main class="screen top hidden" id="s2b">
+  <div class="chat">
+    <div class="chat-head">
+      <div class="ava ava-w"><img src="images/wemmbu-avatar.webp" width="40" height="40" alt="Wemmbu"></div>
+      <div><b>Wemmbu</b><small id="status2">Đang hoạt động</small></div>
+    </div>
+    <div class="msgs" id="msgs2" aria-live="polite"></div>
+    <div class="toast" id="toast2" role="status" aria-live="polite"></div>
+    <div class="composer">
+      <input id="msgIn2" type="text" placeholder="Nhắn tin..." maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="Nhắn tin">
+      <button id="sendBtn2" type="button" disabled aria-label="Gửi tin nhắn">Gửi</button>
+    </div>
+  </div>
+  <p class="skip-hint hidden" id="skipHint2">Bấm vào tin nhắn thoại của Wemmbu để nghe nha</p>
+</main>
+
 <!-- Thông báo kiểu điện thoại, hiện khi chat xong -->
 <button class="notif hidden" id="notif" type="button" aria-label="Mở tin nhắn mới từ Nghĩa">
   <span class="ico">N</span>
   <span class="nt"><b>Nghĩa <small>bây giờ</small></b><span>Còn một điều nữa nè Giang, mở ra xem nha</span></span>
+</button>
+
+<!-- Thông báo Wemmbu nhắn riêng, hiện khi chat nhóm kết thúc -->
+<button class="notif hidden" id="notifW" type="button" aria-label="Mở tin nhắn mới từ Wemmbu">
+  <span class="ico ico-w"><img src="images/wemmbu-avatar.webp" width="44" height="44" alt=""></span>
+  <span class="nt"><b>Wemmbu <small>bây giờ</small></b><span>Còn chuyện muốn nói với Giang nè, mở ra xem nha</span></span>
 </button>
 
 <!-- Màn cuối: lấy từ đoạn "Lúc đầu tớ muốn gọi cho cậu" trở đi của trang mẫu -->
@@ -124,6 +145,7 @@
   <img id="lbImg" alt="">
   <div class="lb-ph hidden" id="lbPh" aria-label="Chưa có ảnh"><span>🎁</span><small>Sắp có</small></div>
   <p class="lb-cap" id="lbCap"></p>
+  <p class="lb-hint hidden" id="lbHint"></p>
   <div class="lb-row">
     <button class="btn nav" id="lbPrev" type="button" aria-label="Ảnh trước">&lsaquo;</button>
     <a class="btn" id="lbDl" href="#" download>Tải ảnh này (.png)</a>
